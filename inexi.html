@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para la mejor Mamá ❤️</title>
+    <style>
+        :root {
+            --color-gato: #555;
+            --color-sobre: #ff8fab;
+            --color-carta: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffe5ec;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        /* --- EL GATITO QUE JUEGA --- */
+        #gato-jugando {
+            position: fixed;
+            width: 60px;
+            height: 50px;
+            background: var(--color-gato);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            z-index: 100;
+            pointer-events: none; /* No estorba los clics */
+            transition: transform 0.1s ease;
+        }
+
+        #gato-jugando::before, #gato-jugando::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 18px solid var(--color-gato);
+        }
+        #gato-jugando::before { left: 5px; transform: rotate(-15deg); }
+        #gato-jugando::after { right: 5px; transform: rotate(15deg); }
+
+        .ojo-jugando {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            top: 20px;
+        }
+        .ojo-izq { left: 15px; }
+        .ojo-der { right: 15px; }
+
+        /* --- ESTRUCTURA DE LA CARTA --- */
+        .contenedor {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            cursor: pointer;
+        }
+
+        .sobre {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-sobre);
+            border-radius: 0 0 10px 10px;
+            z-index: 10;
+        }
+
+        .solapa {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid #fb6f92;
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+            z-index: 20;
+        }
+
+        .carta {
+            position: absolute;
+            width: 270px;
+            height: 180px;
+            background: white;
+            left: 15px;
+            top: 10px;
+            z-index: 5;
+            border-radius: 8px;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.8s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* --- ESTADO ABIERTO --- */
+        .contenedor.abierto .solapa {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .contenedor.abierto .carta {
+            transform: translateY(-160px);
+            z-index: 15;
+        }
+
+        /* Corazones */
+        .corazon {
+            position: absolute;
+            color: #ff4d6d;
+            animation: flotar 3s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="gato-jugando">
+        <div class="ojo-jugando ojo-izq"></div>
+        <div class="ojo-jugando ojo-der"></div>
+    </div>
+
+    <div class="contenedor" id="sobreContainer">
+        <div class="solapa"></div>
+        <div class="carta">
+            <h2 style="color: #ff4d6d; margin: 0;">¡Hola Mamá! ❤️</h2>
+            <p style="color: #555; font-size: 14px;">
+                Quería darte una sorpresa con este gatito juguetón. <br>
+                <b>¡Te quiero muchísimo!</b>
+            </p>
+        </div>
+        <div class="sobre"></div>
+    </div>
+
+    <script>
+        const gato = document.getElementById('gato-jugando');
+        const container = document.getElementById('sobreContainer');
+
+        // Movimiento del gato que "juega" siguiendo al mouse
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            
+            // El gato sigue al mouse con un pequeño desfase para que parezca que camina
+            gato.style.left = (x - 30) + 'px';
+            gato.style.top = (y - 25) + 'px';
+        });
+
+        // Abrir la carta
+        container.addEventListener('click', () => {
+            container.classList.toggle('abierto');
+            if(container.classList.contains('abierto')) {
+                crearLluviaCorazones();
+            }
+        });
+
+        function crearLluviaCorazones() {
+            for(let i=0; i<15; i++) {
+                setTimeout(() => {
+                    const c = document.createElement('div');
+                    c.className = 'corazon';
+                    c.innerHTML = '❤️';
+                    c.style.left = Math.random() * 100 + 'vw';
+                    c.style.top = '80vh';
+                    c.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                    document.body.appendChild(c);
+                    setTimeout(() => c.remove(), 3000);
+                }, i * 200);
+            }
+        }
+    </script>
+</body>
+</html>
+
